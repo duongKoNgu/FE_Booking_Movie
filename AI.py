@@ -11,43 +11,56 @@ app = Flask(__name__)
 CORS(app)
 
 # ═══════════════════════════════════════════════
-#  KNOWLEDGE BASE
+#  KNOWLEDGE BASE (EXPANDED FOR NATURAL LANGUAGE)
 # ═══════════════════════════════════════════════
 
 GENRE_ALIASES: dict[str, list[str]] = {
-    "hành động":             ["hành động", "action", "võ thuật", "chiến đấu", "đánh nhau"],
-    "tình cảm":              ["tình cảm", "lãng mạn", "romantic", "tình yêu", "yêu đương"],
-    "hài":                   ["hài", "comedy", "hài hước", "vui nhộn", "buồn cười"],
-    "kinh dị":               ["kinh dị", "horror", "ma quỷ", "rùng rợn", "đáng sợ"],
-    "hoạt hình":             ["hoạt hình", "cartoon", "animation"],
-    "tâm lý":                ["tâm lý", "drama", "cảm xúc", "sâu sắc"],
-    "khoa học viễn tưởng":   ["khoa học viễn tưởng", "sci-fi", "viễn tưởng", "ngoài hành tinh"],
-    "cổ trang":              ["cổ trang", "lịch sử", "ngày xưa", "thời xưa"],
-    "gia đình":              ["gia đình", "family", "bố mẹ", "con cái"],
-    "tội phạm":              ["tội phạm", "crime", "trinh thám", "điều tra", "xã hội đen"],
-    "lgbt":                  ["lgbt", "đồng tính", "gay", "les"],
-    "xã hội":                ["xã hội", "cuộc sống", "đời thường"],
+    "hành động":             ["hành động", "action", "võ thuật", "chiến đấu", "đánh nhau", "đấm đá", "phim chưởng", "bắn súng", "băng đảng"],
+    "tình cảm":              ["tình cảm", "lãng mạn", "romantic", "tình yêu", "yêu đương", "ngôn tình", "sướt mướt", "ngọt ngào", "thanh xuân"],
+    "hài":                   ["hài", "comedy", "hài hước", "vui nhộn", "buồn cười", "tấu hài", "cười đau bụng", "hài nhảm", "phim hài"],
+    "kinh dị":               ["kinh dị", "horror", "ma quỷ", "rùng rợn", "đáng sợ", "phim ma", "tâm linh", "quỷ ám", "bùa ngải", "trừ tà"],
+    "hoạt hình":             ["hoạt hình", "cartoon", "animation", "anime", "phim vẽ", "thiếu nhi", "trẻ em", "hoạt họa"],
+    "tâm lý":                ["tâm lý", "drama", "cảm xúc", "sâu sắc", "nặng đô", "thực tế"],
+    "khoa học viễn tưởng":   ["khoa học viễn tưởng", "sci-fi", "viễn tưởng", "ngoài hành tinh", "vũ trụ", "tương lai", "du hành thời gian", "robot", "người máy"],
+    "cổ trang":              ["cổ trang", "lịch sử", "ngày xưa", "thời xưa", "kiếm hiệp", "cung đấu", "dã sử", "tiên hiệp", "phong kiến"],
+    "gia đình":              ["gia đình", "family", "bố mẹ", "con cái", "tình thân", "mẹ chồng nàng dâu", "người thân"],
+    "tội phạm":              ["tội phạm", "crime", "trinh thám", "điều tra", "xã hội đen", "phá án", "hình sự", "sát nhân", "cướp ngân hàng"],
+    "giật gân":              ["giật gân", "thriller", "kịch tính", "thót tim", "hồi hộp", "truy sát"],
+    "kỳ ảo":                 ["kỳ ảo", "fantasy", "phép thuật", "thần thoại", "siêu nhiên", "ma thuật", "phù thủy"],
+    "thể thao":              ["thể thao", "bóng đá", "võ đài", "quyền anh", "thi đấu", "e-sports"],
+    "âm nhạc":               ["âm nhạc", "ca nhạc", "musical", "nhảy múa", "ca sĩ", "thần tượng", "idol"],
+    "tài liệu":              ["tài liệu", "documentary", "đời thực", "thực tế", "phóng sự"],
+    "học đường":             ["học đường", "trường học", "sinh viên", "học sinh", "tuổi thanh xuân", "vườn trường"],
+    "zombie":                ["zombie", "xác sống", "tận thế", "sinh tồn", "ngày tận thế", "hậu tận thế"],
+    "lgbt":                  ["lgbt", "đồng tính", "gay", "les", "đam mỹ", "bách hợp", "boylove", "girllove"],
+    "xã hội":                ["xã hội", "cuộc sống", "đời thường", "khởi nghiệp", "chốn công sở"]
 }
 
 ROLE_ALIASES: dict[str, list[str]] = {
-    "bố":        ["bố", "cha", "ba", "phụ thân", "người cha", "người bố", "làm bố", "vai bố", "vai cha"],
-    "mẹ":        ["mẹ", "má", "mẫu thân", "người mẹ", "làm mẹ", "vai mẹ"],
-    "con":       ["con", "con trai", "con gái", "đứa con"],
-    "vợ":        ["vợ", "bà xã", "người vợ"],
-    "chồng":     ["chồng", "ông xã", "người chồng"],
-    "phản diện": ["phản diện", "kẻ xấu", "ác nhân", "villain"],
-    "thám tử":   ["thám tử", "điều tra viên"],
-    "cảnh sát":  ["cảnh sát", "công an", "sĩ quan"],
-    "bác sĩ":    ["bác sĩ", "y sĩ", "thầy thuốc"],
-    "giang hồ":  ["tướng cướp", "đại ca", "giang hồ", "xã hội đen"],
+    "bố":          ["bố", "cha", "ba", "phụ thân", "người cha", "tía", "bố bỉm", "vai bố"],
+    "mẹ":          ["mẹ", "má", "mẫu thân", "người mẹ", "mẹ bỉm", "mẹ kế", "dì ghẻ", "vai mẹ"],
+    "con":         ["con", "con trai", "con gái", "đứa con", "quý tử", "ái nữ"],
+    "người yêu":   ["người yêu", "bạn gái", "bạn trai", "crush", "bồ", "đào", "tình đầu"],
+    "vợ chồng":    ["vợ", "chồng", "bà xã", "ông xã", "bạn đời", "hôn phu", "hôn thê"],
+    "người thứ 3": ["tiểu tam", "trà xanh", "tuesday", "người thứ ba", "kẻ phá hoại", "ngoại tình", "cắm sừng"],
+    "phản diện":   ["phản diện", "kẻ xấu", "ác nhân", "villain", "trùm cuối", "kẻ thủ ác"],
+    "tổng tài":    ["tổng tài", "chủ tịch", "ceo", "đại gia", "sếp", "bá đạo", "thiếu gia", "phú nhị đại"],
+    "cảnh sát":    ["cảnh sát", "công an", "sĩ quan", "hình sự", "mật vụ", "điệp viên", "fbi", "cia"],
+    "sát thủ":     ["sát thủ", "lính đánh thuê", "tay súng", "assassin", "kẻ giết người"],
+    "bác sĩ":      ["bác sĩ", "y sĩ", "thầy thuốc", "y tá", "phẫu thuật"],
+    "siêu anh hùng": ["siêu anh hùng", "anh hùng", "dị nhân", "người đột biến", "cứu thế giới"],
+    "ma quỷ":      ["con ma", "quỷ dữ", "yêu tinh", "quái vật", "thần linh", "ác quỷ"]
 }
 
 EMOTION_ALIASES: dict[str, list[str]] = {
-    "cảm động": ["cảm động", "xúc động", "nước mắt", "khóc", "buồn", "da diết", "nuối tiếc"],
-    "vui":      ["vui", "hài hước", "cười", "thoải mái", "vui nhộn"],
-    "hồi hộp":  ["hồi hộp", "căng thẳng", "kịch tính", "gay cấn"],
-    "sợ hãi":   ["sợ", "rùng mình", "đáng sợ", "ám ảnh"],
-    "lãng mạn": ["lãng mạn", "ngọt ngào", "yêu nhau"],
+    "cảm động":  ["cảm động", "xúc động", "nước mắt", "khóc", "buồn", "da diết", "nuối tiếc", "bi đát", "bi kịch", "khóc sưng mắt", "rớt nước mắt"],
+    "vui vẻ":    ["vui", "hài hước", "cười", "thoải mái", "vui nhộn", "giải trí", "xả stress", "cười ỉa", "cười xỉu", "vui vẻ"],
+    "chữa lành": ["chữa lành", "healing", "nhẹ nhàng", "bình yên", "ấm áp", "thư giãn", "chill", "an ủi"],
+    "hồi hộp":   ["hồi hộp", "căng thẳng", "kịch tính", "gay cấn", "nghẹt thở", "đổ mồ hôi", "đứng tim"],
+    "hack não":  ["hack não", "xoắn não", "khó hiểu", "thông minh", "lật lọng", "plot twist", "suy luận", "đảo ngược", "bất ngờ"],
+    "sợ hãi":    ["sợ", "rùng mình", "đáng sợ", "ám ảnh", "nổi da gà", "mất ngủ", "giật mình", "hãi hùng"],
+    "ức chế":    ["ức chế", "tức giận", "phẫn nộ", "máu chó", "cẩu huyết", "cay cú", "tức điên", "khó chịu"],
+    "truyền cảm hứng": ["nhiệt huyết", "truyền cảm hứng", "ý chí", "nỗ lực", "cố gắng", "vươn lên", "động lực"]
 }
 
 # Numeric condition patterns: (regex, field, operator)
